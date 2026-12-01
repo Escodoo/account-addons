@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 - TODAY, Escodoo
+    License AGPL-3 or later (http://www.gnu.org/licenses/agpl)
+-->
+<odoo>
+    <record id="nfe_dfe_auto_resync_res_company_form" model="ir.ui.view">
+        <field name="name">nfe.dfe.auto.resync.res.company.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="l10n_br_nfe_dfe.nfe_dfe_res_company_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='nfe_dfe_settings']/group[2]" position="inside">
+                <field name="nfe_dfe_auto_resync" />
+                <field
+                    name="nfe_dfe_resync_delay"
+                    attrs="{'invisible': [('nfe_dfe_auto_resync', '=', False)]}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
