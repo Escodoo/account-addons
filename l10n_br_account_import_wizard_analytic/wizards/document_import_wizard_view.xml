@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 - TODAY, Cristiano Mafra Junior <cristiano.mafra@escodoo.com.br>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="document_import_wizard_form" model="ir.ui.view">
+        <field
+            name="name"
+        >l10n_br_account_import_wizard_analytic.document.import.wizard.form</field>
+        <field name="model">l10n_br_fiscal.document.import.wizard</field>
+        <field name="inherit_id" ref="l10n_br_fiscal.document_import_wizard_form" />
+        <field name="arch" type="xml">
+            <field name="allow_product_creation" position="after">
+                <field name="analytic_precision" invisible="1" />
+                <field
+                    name="analytic_distribution"
+                    widget="analytic_distribution"
+                    groups="analytic.group_analytic_accounting"
+                    options="{'business_domain_compute': 'bill'}"
+                    attrs="{'invisible': [('file', '=', False)]}"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
