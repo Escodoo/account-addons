@@ -77,6 +77,8 @@ class TestL10nBrMisBuilderCashFlowForecastSale(BaseCommon):
 
     def test_compute_uses_financial_total_on_brazilian_company(self):
         order = self._create_sale_order(price_unit=123.45)
+        # Give the totals different values so the test checks which one is used.
+        order.amount_financial_total = 120.0
         order._compute_forecast_uninvoiced_amount()
 
         self.assertEqual(order.company_id.country_id.code, "BR")
