@@ -53,6 +53,7 @@ class TestSaleOrderInvoicePlan(BaseCommon):
 
     def test_payment_terms_use_only_uninvoiced_installments(self):
         order = self._create_order(self.company.currency_id)
+        order.payment_term_id = self.env.ref("account.account_payment_term_immediate")
         first, second = self.env["sale.invoice.plan"].create(
             [
                 {"sale_id": order.id, "plan_date": date(2026, 12, 1), "percent": 50},
@@ -73,9 +74,8 @@ class TestSaleOrderInvoicePlan(BaseCommon):
         self.assertEqual(order._compute_payment_terms(self.due_date, 0, 0), [])
 
     def test_payment_terms_convert_foreign_currency(self):
-        currency = self.env.ref("base.EUR")
-        if currency == self.company.currency_id:
-            currency = self.env.ref("base.USD")
+        currencies = self.env.ref("base.EUR") | self.env.ref("base.USD")
+        currency = (currencies - self.company.currency_id)[0]
         currency.active = True
         self.env["res.currency.rate"].create(
             {
